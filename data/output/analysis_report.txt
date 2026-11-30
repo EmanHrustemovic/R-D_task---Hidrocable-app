@@ -1,0 +1,577 @@
+BOULDER SPATIAL ANALYSIS REPORT
+====================================
+Generated: 2026-11-30 23:06:16
+
+DATASET SUMMARY
+------------------------------------
+Total boulders: 55
+Coordinate reference system: EPSG:25884
+Neighbor search distance: 5.0
+
+QUALITY CHECKS
+------------------------------------
+CRS warning: Yes
+Outside declared CRS area of use: Yes
+Invalid geometries: 2
+Features flagged for measurement review: 2
+Features involved in detected overlaps: 0
+Isolated boulders: 0
+
+NOTES
+------------------------------------
+Distances are calculated edge-to-edge between polygon geometries.
+Area and perimeter values for invalid geometries need review.
+The CRS and geographic location have not been independently verified.
+Results should be treated as preliminary until the CRS is confirmed.
+
+BOULDER DETAILS
+------------------------------------
+ID: BLD_001
+  Area: 2.182512
+  Perimeter: 5.919230
+  Nearest edge-to-edge distance: 0.857721
+  Neighbors within distance: 14
+  Geometry valid: False
+  Measurement warning: True
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_002
+  Area: 0.181661
+  Perimeter: 1.614208
+  Nearest edge-to-edge distance: 0.120441
+  Neighbors within distance: 13
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_003
+  Area: 0.103945
+  Perimeter: 1.195885
+  Nearest edge-to-edge distance: 0.120441
+  Neighbors within distance: 14
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_004
+  Area: 0.073119
+  Perimeter: 1.102342
+  Nearest edge-to-edge distance: 0.815954
+  Neighbors within distance: 17
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_005
+  Area: 0.114978
+  Perimeter: 1.285889
+  Nearest edge-to-edge distance: 0.239364
+  Neighbors within distance: 22
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_006
+  Area: 0.091508
+  Perimeter: 1.148685
+  Nearest edge-to-edge distance: 0.239364
+  Neighbors within distance: 24
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_007
+  Area: 0.330755
+  Perimeter: 2.196388
+  Nearest edge-to-edge distance: 0.395635
+  Neighbors within distance: 23
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_008
+  Area: 0.066635
+  Perimeter: 1.036290
+  Nearest edge-to-edge distance: 0.857721
+  Neighbors within distance: 17
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_009
+  Area: 2.565853
+  Perimeter: 6.424605
+  Nearest edge-to-edge distance: 0.027793
+  Neighbors within distance: 27
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_010
+  Area: 0.402035
+  Perimeter: 2.313164
+  Nearest edge-to-edge distance: 0.013913
+  Neighbors within distance: 26
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_011
+  Area: 0.098380
+  Perimeter: 1.180771
+  Nearest edge-to-edge distance: 0.355487
+  Neighbors within distance: 24
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_012
+  Area: 0.192743
+  Perimeter: 1.666046
+  Nearest edge-to-edge distance: 0.013913
+  Neighbors within distance: 26
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_013
+  Area: 0.214325
+  Perimeter: 1.761744
+  Nearest edge-to-edge distance: 0.083298
+  Neighbors within distance: 23
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_014
+  Area: 0.172757
+  Perimeter: 1.538726
+  Nearest edge-to-edge distance: 0.077111
+  Neighbors within distance: 23
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_015
+  Area: 0.559355
+  Perimeter: 2.780096
+  Nearest edge-to-edge distance: 0.077111
+  Neighbors within distance: 23
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_016
+  Area: 0.171983
+  Perimeter: 1.560556
+  Nearest edge-to-edge distance: 0.164749
+  Neighbors within distance: 22
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_017
+  Area: 0.101428
+  Perimeter: 1.216624
+  Nearest edge-to-edge distance: 0.164749
+  Neighbors within distance: 20
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_018
+  Area: 1.852517
+  Perimeter: 5.056042
+  Nearest edge-to-edge distance: 0.122128
+  Neighbors within distance: 22
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_019
+  Area: 0.099589
+  Perimeter: 1.203640
+  Nearest edge-to-edge distance: 0.122128
+  Neighbors within distance: 19
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_020
+  Area: 0.225455
+  Perimeter: 1.814046
+  Nearest edge-to-edge distance: 0.716542
+  Neighbors within distance: 14
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_021
+  Area: 0.320786
+  Perimeter: 2.078882
+  Nearest edge-to-edge distance: 0.076399
+  Neighbors within distance: 21
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_022
+  Area: 0.082072
+  Perimeter: 1.106158
+  Nearest edge-to-edge distance: 0.076399
+  Neighbors within distance: 19
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_023
+  Area: 0.309946
+  Perimeter: 2.103642
+  Nearest edge-to-edge distance: 1.232910
+  Neighbors within distance: 21
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_024
+  Area: 2.240857
+  Perimeter: 5.561031
+  Nearest edge-to-edge distance: 0.032756
+  Neighbors within distance: 24
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_025
+  Area: 0.036245
+  Perimeter: 0.772976
+  Nearest edge-to-edge distance: 0.032756
+  Neighbors within distance: 17
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_026
+  Area: 0.072684
+  Perimeter: 1.090095
+  Nearest edge-to-edge distance: 0.897401
+  Neighbors within distance: 17
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_027
+  Area: 0.114784
+  Perimeter: 1.288044
+  Nearest edge-to-edge distance: 1.062666
+  Neighbors within distance: 23
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_028
+  Area: 0.232859
+  Perimeter: 1.924922
+  Nearest edge-to-edge distance: 0.068350
+  Neighbors within distance: 13
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_029
+  Area: 0.049940
+  Perimeter: 0.914216
+  Nearest edge-to-edge distance: 0.068350
+  Neighbors within distance: 9
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_030
+  Area: 0.101864
+  Perimeter: 1.220313
+  Nearest edge-to-edge distance: 0.144837
+  Neighbors within distance: 14
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_031
+  Area: 0.134238
+  Perimeter: 1.379664
+  Nearest edge-to-edge distance: 0.144837
+  Neighbors within distance: 15
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_032
+  Area: 0.076991
+  Perimeter: 1.040991
+  Nearest edge-to-edge distance: 1.596154
+  Neighbors within distance: 17
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_033
+  Area: 0.444765
+  Perimeter: 2.481606
+  Nearest edge-to-edge distance: 1.683187
+  Neighbors within distance: 20
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_034
+  Area: 0.379582
+  Perimeter: 2.331773
+  Nearest edge-to-edge distance: 0.373663
+  Neighbors within distance: 16
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_035
+  Area: 0.380404
+  Perimeter: 2.333975
+  Nearest edge-to-edge distance: 0.373663
+  Neighbors within distance: 13
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_036
+  Area: 0.093153
+  Perimeter: 1.173394
+  Nearest edge-to-edge distance: 0.629074
+  Neighbors within distance: 16
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_037
+  Area: 0.083427
+  Perimeter: 1.107639
+  Nearest edge-to-edge distance: 0.629074
+  Neighbors within distance: 16
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_038
+  Area: 0.144496
+  Perimeter: 1.459509
+  Nearest edge-to-edge distance: 0.206594
+  Neighbors within distance: 18
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_039
+  Area: 0.136754
+  Perimeter: 1.451798
+  Nearest edge-to-edge distance: 0.129215
+  Neighbors within distance: 15
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_040
+  Area: 0.178661
+  Perimeter: 1.569020
+  Nearest edge-to-edge distance: 0.062168
+  Neighbors within distance: 16
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_041
+  Area: 0.186984
+  Perimeter: 1.644215
+  Nearest edge-to-edge distance: 0.062168
+  Neighbors within distance: 16
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_042
+  Area: 0.125575
+  Perimeter: 1.313314
+  Nearest edge-to-edge distance: 0.101694
+  Neighbors within distance: 16
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_043
+  Area: 0.306317
+  Perimeter: 2.078443
+  Nearest edge-to-edge distance: 0.101694
+  Neighbors within distance: 19
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_044
+  Area: 0.043794
+  Perimeter: 0.824515
+  Nearest edge-to-edge distance: 0.141883
+  Neighbors within distance: 18
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_045
+  Area: 0.167192
+  Perimeter: 1.544689
+  Nearest edge-to-edge distance: 1.084884
+  Neighbors within distance: 19
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_046
+  Area: 0.147197
+  Perimeter: 1.539344
+  Nearest edge-to-edge distance: 1.537283
+  Neighbors within distance: 13
+  Geometry valid: False
+  Measurement warning: True
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_047
+  Area: 0.355821
+  Perimeter: 2.224923
+  Nearest edge-to-edge distance: 0.112413
+  Neighbors within distance: 13
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_048
+  Area: 0.054150
+  Perimeter: 0.916736
+  Nearest edge-to-edge distance: 0.112413
+  Neighbors within distance: 13
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_049
+  Area: 0.109074
+  Perimeter: 1.336199
+  Nearest edge-to-edge distance: 0.891314
+  Neighbors within distance: 11
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_050
+  Area: 0.613312
+  Perimeter: 2.926931
+  Nearest edge-to-edge distance: 0.070159
+  Neighbors within distance: 6
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_051
+  Area: 0.537773
+  Perimeter: 2.681546
+  Nearest edge-to-edge distance: 0.070159
+  Neighbors within distance: 9
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_052
+  Area: 0.334094
+  Perimeter: 2.271747
+  Nearest edge-to-edge distance: 0.077539
+  Neighbors within distance: 6
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_053
+  Area: 0.318899
+  Perimeter: 2.242375
+  Nearest edge-to-edge distance: 0.272411
+  Neighbors within distance: 5
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_054
+  Area: 0.352047
+  Perimeter: 2.482152
+  Nearest edge-to-edge distance: 0.169268
+  Neighbors within distance: 9
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
+
+ID: BLD_055
+  Area: 0.194388
+  Perimeter: 1.676501
+  Nearest edge-to-edge distance: 0.169268
+  Neighbors within distance: 8
+  Geometry valid: True
+  Measurement warning: False
+  Overlap detected: False
+  Isolated: False
