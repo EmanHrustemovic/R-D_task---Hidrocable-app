@@ -37,29 +37,36 @@ The exact dependency versions are specified in `requirements.txt`.
 
 ## 3. Project structure
 
-The project separates the graphical interface, spatial analysis, and report generation into different modules.
+The application separates the desktop interface, data loading, spatial analysis, exporting, and report generation into focused modules.
 
 ```text
 HidroCable App/
 ├── core/
 │   ├── analyzer.py
+│   ├── data_loader.py
+│   ├── exporter.py
 │   └── report_generator.py
 ├── data/
 │   ├── input/
 │   └── output/
+├── tests/
+│   └── test_analyzer.py
 ├── main.py
 ├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
 
-- `main.py` — implements the desktop interface and coordinates the application workflow.
-- `core/analyzer.py` — performs spatial calculations and geometry quality checks.
-- `core/report_generator.py` — creates a summary report containing analysis statistics and quality warnings.
-- `data/input/` — holds the input dataset when stored locally.
-- `data/output/` — can be used for generated output files.
-- `requirements.txt` — lists the Python dependencies.
-- `.gitignore` — excludes virtual environments and selected local or generated files from version control.
+- `main.py` implements the desktop interface and coordinates the application workflow.
+- `core/analyzer.py` performs spatial calculations and geometry quality checks.
+- `core/data_loader.py` handles loading input spatial data.
+- `core/exporter.py` handles exporting the enriched analysis results.
+- `core/report_generator.py` creates a text report containing analysis statistics and quality warnings.
+- `tests/test_analyzer.py` contains automated unit tests for the analysis module.
+- `data/input/` is intended for locally stored input datasets.
+- `data/output/` is used for generated output files.
+- `requirements.txt` lists the pinned Python dependencies.
+- `.gitignore` excludes virtual environments and selected local or generated files from version control.
 
 ## 4. Installation
 
@@ -184,9 +191,9 @@ Output files are written to the location selected through the application.
 
 ## 9. Testing and validation
 
-The application has been run against the supplied boulder polygon dataset during development.
+The application has been tested using the supplied boulder polygon dataset, which contains 55 polygon features.
 
-The current test dataset contains 55 polygon features. The latest analysis reported:
+The latest analysis reported:
 
 - 55 total features.
 - 2 invalid geometries.
@@ -194,9 +201,26 @@ The current test dataset contains 55 polygon features. The latest analysis repor
 - 0 isolated features at the configured neighbor threshold of 5.0 coordinate units.
 - A CRS location warning requiring independent verification.
 
-The GUI workflow, spatial analysis, GeoPackage export, and report generation have been exercised manually.
+The project includes automated unit tests for the analysis module. The current test suite contains eight tests covering:
 
-These checks demonstrate the current workflow, but they should not be interpreted as a substitute for a comprehensive automated unit test suite.
+- Unique feature identifier generation.
+- Area and perimeter calculations.
+- Edge-to-edge distance calculations.
+- Neighbor counting and isolation detection.
+- Invalid geometry flagging.
+- Rejection of an empty dataset.
+- Rejection of a dataset without a CRS.
+- Rejection of a negative neighbor distance.
+
+All eight tests passed in the latest run using:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The GUI workflow, spatial analysis, GeoPackage export, and report generation have also been exercised manually.
+
+These tests cover important analysis behaviors but do not constitute exhaustive validation of every possible input dataset or geometry edge case. The CRS warning remains unresolved until the source coordinate reference system can be independently confirmed.
 
 ## 10. Architecture and design decisions
 
@@ -216,14 +240,14 @@ The application prioritizes transparent warnings and preservation of source geom
 
 With additional development time, the following improvements would be valuable:
 
-- Add automated unit tests for geometry validation, neighbor distances, overlap detection, and edge cases.
+- Expand automated unit tests to cover additional geometry edge cases, CRS validation, overlap detection, and report generation.
 - Add explicit spatial outlier detection with documented statistical criteria.
-- Verify the source CRS with the data provider and add stronger CRS selection and validation workflows.
+- Verify the source CRS with the data provider and improve CRS selection and validation workflows.
 - Add a map preview and visual highlighting of invalid geometries and overlaps.
 - Improve feedback for large datasets through progress indicators and background processing.
 - Add more detailed export configuration and validation of output files.
 - Expand the report with configurable thresholds, per-feature diagnostics, and additional quality metrics.
-- Add continuous integration to run tests automatically when changes are pushed.
+- Add continuous integration to run automated tests when changes are pushed.
 
 ## 12. License and usage
 
