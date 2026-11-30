@@ -1,0 +1,37 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# PyCharm
+.idea/
+
+# Local input dataset
+data/input/*
+!data/input/.gitkeep
+
+# Generated analysis results
+data/output/*
+!data/output/.gitkeep
+
+# Temporary files
+*.log
+.DS_Store
+
+
+# Assignment materials
+/R&D_task.pdf
+/boulders_raw.zip
+/__MACOSX/
+
+# Local datasets and generated outputs
+/data/input/*
+!/data/input/.gitkeep
+/data/output/*
+!/data/output/.gitkeep

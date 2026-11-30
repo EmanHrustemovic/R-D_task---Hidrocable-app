@@ -1,0 +1,144 @@
+import geopandas as gpd
+import pandas as pd
+from pandas import DataFrame
+
+
+def analyze_boulders(
+    gdf: gpd.GeoDataFrame,
+    neighbor_distance: float = 5.0,
+) -> DataFrame:
+    """
+    Calculate basic attributes and quality checks for boulder polygons.
+
+    Assumption: coordinates use a projected CRS with metre units.
+    Distances between boulders are measured between their centroids.
+    """
+
+    if gdf.empty:
+        raise ValueError("The input dataset contains no features.")
+
+    if gdf.crs is None:
+        raise ValueError(
+            "The dataset has no CRS. Coordinate units cannot be confirmed."
+        )
+
+    if neighbor_distance < 0:
+        raise ValueError("Neighbor distance cannot be negative.")
+
+    result = gdf.copy().reset_index(drop=True)
+
+    # Create unique IDs because the source ID column is empty.
+    result["boulder_id"] = [
+        f"BLD_{i:03d}" for i in range(1, len(result) + 1)
+    ]
+
+    # Check whether the source CRS uses metres.
+    axis_info = result.crs.axis_info
+    uses_metres = (
+        result.crs.is_projected
+        and len(axis_info) >= 2
+        and all(
+            abs(axis.unit_conversion_factor - 1.0) < 1e-9
+            for axis in axis_info[:2]
+        )
+    )
+
+
+    # Calculate polygon properties.
+    # Values for invalid geometries are retained for diagnostics,
+    # but should not be treated as confirmed measurements.
+    result["area"] = result.geometry.area
+    result["perimeter"] = result.geometry.length
+
+    result["measurement_warning"] = ~result.geometry.is_valid
+
+
+    # Centroids are used for neighbour-distance calculations.
+    centroids = result.geometry.centroid
+    result["centroid_x"] = centroids.x
+    result["centroid_y"] = centroids.y
+
+    result["geometry_valid"] = result.geometry.is_valid
+    result["geometry_empty"] = result.geometry.is_empty
+
+    # Repair geometries temporarily for spatial comparisons.
+    # The original geometry in the result is not replaced.
+    comparison_geometries = result.geometry.make_valid()
+
+    # Calculate centroid-to-centroid distances.
+    centroid_distances = [
+        [centroids.iloc[i].distance(centroids.iloc[j])
+         for j in range(len(result))]
+        for i in range(len(result))
+    ]
+
+    nearest_distances = []
+    neighbor_counts = []
+    isolated_flags = []
+
+    for i, distances in enumerate(centroid_distances):
+        other_distances = [
+            distance
+            for j, distance in enumerate(distances)
+            if i != j
+        ]
+
+        nearest = min(other_distances) if other_distances else float("nan")
+        count = sum(
+            distance <= neighbor_distance
+            for j, distance in enumerate(distances)
+            if i != j
+        )
+
+        nearest_distances.append(nearest)
+        neighbor_counts.append(count)
+        isolated_flags.append(count == 0)
+
+    result["nearest_neighbor_distance"] = nearest_distances
+    result["neighbors_within_distance"] = neighbor_counts
+    result["isolated"] = isolated_flags
+
+    # Detect overlaps between different polygons.
+    overlaps = [False] * len(result)
+
+    for i in range(len(result)):
+        if comparison_geometries.iloc[i].is_empty:
+            continue
+
+        for j in range(i + 1, len(result)):
+            if comparison_geometries.iloc[j].is_empty:
+                continue
+
+            try:
+                intersection = comparison_geometries.iloc[i].intersection(
+                    comparison_geometries.iloc[j]
+                )
+                if intersection.area > 1e-9:
+                    overlaps[i] = True
+                    overlaps[j] = True
+            except Exception:
+                # Other geometry checks still remain available.
+                continue
+
+    result["overlap_detected"] = overlaps
+
+    # Flag unusually small or large polygons using a simple
+    # median-based rule. These are warnings, not proof of errors.
+    valid_areas = result.loc[
+        result["geometry_valid"] & ~result["geometry_empty"], "area"
+    ]
+    median_area = valid_areas.median()
+
+    if pd.notna(median_area) and median_area > 0:
+        result["unusual_area"] = (
+            (result["area"] < median_area / 10)
+            | (result["area"] > median_area * 10)
+        )
+    else:
+        result["unusual_area"] = False
+
+    # Add a warning when the CRS or source geometries need attention.
+    result["crs_uses_metres"] = uses_metres
+    result["crs_warning"] = not uses_metres
+
+    return result
