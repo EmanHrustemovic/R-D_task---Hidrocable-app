@@ -8,10 +8,11 @@ def analyze_boulders(
     neighbor_distance: float = 5.0,
 ) -> DataFrame:
     """
-    Calculate basic attributes and quality checks for boulder polygons.
+    Calculate attributes and quality checks for boulder polygons.
 
     Assumption: coordinates use a projected CRS with metre units.
-    Distances between boulders are measured between their centroids.
+    Neighbor distances are measured between polygon boundaries.
+    Invalid geometries are repaired temporarily for spatial comparisons.
     """
 
     if gdf.empty:
@@ -65,34 +66,62 @@ def analyze_boulders(
     # The original geometry in the result is not replaced.
     comparison_geometries = result.geometry.make_valid()
 
-    # Calculate centroid-to-centroid distances.
-    centroid_distances = [
-        [centroids.iloc[i].distance(centroids.iloc[j])
-         for j in range(len(result))]
-        for i in range(len(result))
+
+    # Calculate edge-to-edge distances between polygon geometries.
+    # Repaired geometries are used only for spatial comparisons.
+    n = len(result)
+    distance_matrix = [
+        [float("inf")] * n for _ in range(n)
     ]
+
+    for i in range(n):
+        geom_i = comparison_geometries.iloc[i]
+
+        if geom_i.is_empty:
+            continue
+
+        for j in range(i + 1, n):
+            geom_j = comparison_geometries.iloc[j]
+
+            if geom_j.is_empty:
+                continue
+
+            try:
+                distance = geom_i.distance(geom_j)
+                distance_matrix[i][j] = distance
+                distance_matrix[j][i] = distance
+            except Exception:
+                # Leave the distance unknown if comparison fails.
+                continue
 
     nearest_distances = []
     neighbor_counts = []
     isolated_flags = []
 
-    for i, distances in enumerate(centroid_distances):
+    for i in range(n):
         other_distances = [
-            distance
-            for j, distance in enumerate(distances)
-            if i != j
+            distance_matrix[i][j]
+            for j in range(n)
+            if i != j and distance_matrix[i][j] != float("inf")
         ]
 
-        nearest = min(other_distances) if other_distances else float("nan")
+        nearest = (
+            min(other_distances)
+            if other_distances
+            else float("nan")
+        )
+
         count = sum(
-            distance <= neighbor_distance
-            for j, distance in enumerate(distances)
+            distance_matrix[i][j] <= neighbor_distance
+            for j in range(n)
             if i != j
+            and distance_matrix[i][j] != float("inf")
         )
 
         nearest_distances.append(nearest)
         neighbor_counts.append(count)
         isolated_flags.append(count == 0)
+
 
     result["nearest_neighbor_distance"] = nearest_distances
     result["neighbors_within_distance"] = neighbor_counts
