@@ -63,6 +63,7 @@ class HidroCableApp(QMainWindow):
         self.export_button.setMinimumHeight(40)
         self.export_button.setEnabled(False)
         self.export_button.clicked.connect(self.export_results)
+
         self.distance_input = QDoubleSpinBox()
         self.distance_input.setRange(0.01, 1000000.0)
         self.distance_input.setValue(5.0)
@@ -177,6 +178,7 @@ class HidroCableApp(QMainWindow):
                 self.boulders,
                 neighbor_distance=self.neighbor_distance,
             )
+
             total = len(self.results)
             invalid = int((~self.results["geometry_valid"]).sum())
             overlaps = int(self.results["overlap_detected"].sum())
@@ -190,7 +192,12 @@ class HidroCableApp(QMainWindow):
             ]
             mean_area = valid_areas.mean()
 
-            self.results_label.setText(
+            crs_warning = bool(self.results["crs_warning"].iloc[0])
+            crs_location_warning = bool(
+                self.results["crs_location_warning"].iloc[0]
+            )
+
+            message = (
                 "ANALYSIS RESULTS\n\n"
                 f"Total boulders: {total}\n"
                 f"Invalid geometries: {invalid}\n"
@@ -199,9 +206,27 @@ class HidroCableApp(QMainWindow):
                 f"Isolated boulders: {isolated}\n"
                 f"Mean area of valid polygons: "
                 f"{mean_area:.4f} square coordinate units\n\n"
-                "Note: Confirm the CRS before interpreting measurements "
-                "as real-world distances or areas."
             )
+
+            if crs_warning:
+                message += (
+                    "CRS WARNING: The CRS or its units need verification.\n"
+                )
+
+            if crs_location_warning:
+                message += (
+                    "WARNING: The dataset falls outside the declared "
+                    "CRS area of use. This does not prove the CRS is "
+                    "incorrect. Verify the source CRS before interpreting "
+                    "measurements as real-world distances or areas."
+                )
+            else:
+                message += (
+                    "Note: Confirm the CRS before interpreting measurements "
+                    "as real-world distances or areas."
+                )
+
+            self.results_label.setText(message)
 
             self.populate_results_table()
             self.export_button.setEnabled(True)

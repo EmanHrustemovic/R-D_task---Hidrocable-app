@@ -21,6 +21,10 @@ def generate_report(
     overlap_count = int(gdf["overlap_detected"].sum())
     isolated_count = int(gdf["isolated"].sum())
     warning_count = int(gdf["measurement_warning"].sum())
+    crs_warning = bool(gdf["crs_warning"].iloc[0])
+    crs_location_warning = bool(
+        gdf["crs_location_warning"].iloc[0]
+    )
 
     lines = [
         "BOULDER SPATIAL ANALYSIS REPORT",
@@ -35,6 +39,11 @@ def generate_report(
         "",
         "QUALITY CHECKS",
         "-" * 36,
+        f"CRS warning: {'Yes' if crs_warning else 'No'}",
+        (
+            "Outside declared CRS area of use: "
+            f"{'Yes' if crs_location_warning else 'No'}"
+        ),
         f"Invalid geometries: {invalid_count}",
         f"Features flagged for measurement review: {warning_count}",
         f"Features involved in detected overlaps: {overlap_count}",
@@ -42,7 +51,7 @@ def generate_report(
         "",
         "NOTES",
         "-" * 36,
-        "Distances are calculated between polygon centroids.",
+        "Distances are calculated edge-to-edge between polygon geometries.",
         "Area and perimeter values for invalid geometries need review.",
         "The CRS and geographic location have not been independently verified.",
         "Results should be treated as preliminary until the CRS is confirmed.",
@@ -56,7 +65,7 @@ def generate_report(
             f"ID: {row['boulder_id']}",
             f"  Area: {row['area']:.6f}",
             f"  Perimeter: {row['perimeter']:.6f}",
-            f"  Nearest centroid distance: "
+            f"  Nearest edge-to-edge distance: "
             f"{row['nearest_neighbor_distance']:.6f}",
             f"  Neighbors within distance: "
             f"{row['neighbors_within_distance']}",

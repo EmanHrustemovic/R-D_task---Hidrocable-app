@@ -166,8 +166,32 @@ def analyze_boulders(
     else:
         result["unusual_area"] = False
 
-    # Add a warning when the CRS or source geometries need attention.
+
+    # Check whether the transformed data falls within the CRS area of use.
+    # This is a diagnostic warning, not proof that the CRS is incorrect.
+    crs_location_warning = True
+
+    if result.crs is not None and result.crs.area_of_use is not None:
+        try:
+            geographic = result.to_crs("EPSG:4326")
+            min_lon, min_lat, max_lon, max_lat = geographic.total_bounds
+
+            west, south, east, north = result.crs.area_of_use.bounds
+
+            crs_location_warning = (
+                min_lon < west
+                or min_lat < south
+                or max_lon > east
+                or max_lat > north
+            )
+        except Exception:
+            crs_location_warning = True
+
     result["crs_uses_metres"] = uses_metres
-    result["crs_warning"] = not uses_metres
+    result["crs_location_warning"] = crs_location_warning
+    result["crs_warning"] = (
+        not uses_metres or crs_location_warning
+    )
+
 
     return result
