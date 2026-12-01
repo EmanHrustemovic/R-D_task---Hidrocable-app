@@ -1,6 +1,6 @@
 BOULDER SPATIAL ANALYSIS REPORT
 ====================================
-Generated: 2026-11-30 23:06:16
+Generated: 2026-12-01 14:20:11
 
 DATASET SUMMARY
 ------------------------------------
@@ -16,6 +16,9 @@ Invalid geometries: 2
 Features flagged for measurement review: 2
 Features involved in detected overlaps: 0
 Isolated boulders: 0
+Spatial outliers (combined): 7
+Area outliers: 3
+Nearest-distance outliers: 4
 
 NOTES
 ------------------------------------
@@ -35,6 +38,9 @@ ID: BLD_001
   Measurement warning: True
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_002
   Area: 0.181661
@@ -45,6 +51,9 @@ ID: BLD_002
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_003
   Area: 0.103945
@@ -55,6 +64,9 @@ ID: BLD_003
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_004
   Area: 0.073119
@@ -65,6 +77,9 @@ ID: BLD_004
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_005
   Area: 0.114978
@@ -75,6 +90,9 @@ ID: BLD_005
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_006
   Area: 0.091508
@@ -85,6 +103,9 @@ ID: BLD_006
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_007
   Area: 0.330755
@@ -95,6 +116,9 @@ ID: BLD_007
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_008
   Area: 0.066635
@@ -105,6 +129,9 @@ ID: BLD_008
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_009
   Area: 2.565853
@@ -115,6 +142,9 @@ ID: BLD_009
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: True
+  Area outlier: True
+  Distance outlier: False
 
 ID: BLD_010
   Area: 0.402035
@@ -125,6 +155,9 @@ ID: BLD_010
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_011
   Area: 0.098380
@@ -135,6 +168,9 @@ ID: BLD_011
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_012
   Area: 0.192743
@@ -145,6 +181,9 @@ ID: BLD_012
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_013
   Area: 0.214325
@@ -155,6 +194,9 @@ ID: BLD_013
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_014
   Area: 0.172757
@@ -165,6 +207,9 @@ ID: BLD_014
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_015
   Area: 0.559355
@@ -175,6 +220,9 @@ ID: BLD_015
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_016
   Area: 0.171983
@@ -185,6 +233,9 @@ ID: BLD_016
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_017
   Area: 0.101428
@@ -195,6 +246,9 @@ ID: BLD_017
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_018
   Area: 1.852517
@@ -205,6 +259,9 @@ ID: BLD_018
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: True
+  Area outlier: True
+  Distance outlier: False
 
 ID: BLD_019
   Area: 0.099589
@@ -215,6 +272,9 @@ ID: BLD_019
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_020
   Area: 0.225455
@@ -225,6 +285,9 @@ ID: BLD_020
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_021
   Area: 0.320786
@@ -235,6 +298,9 @@ ID: BLD_021
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_022
   Area: 0.082072
@@ -245,6 +311,9 @@ ID: BLD_022
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_023
   Area: 0.309946
@@ -255,6 +324,9 @@ ID: BLD_023
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: True
+  Area outlier: False
+  Distance outlier: True
 
 ID: BLD_024
   Area: 2.240857
@@ -265,6 +337,9 @@ ID: BLD_024
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: True
+  Area outlier: True
+  Distance outlier: False
 
 ID: BLD_025
   Area: 0.036245
@@ -275,6 +350,9 @@ ID: BLD_025
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_026
   Area: 0.072684
@@ -285,6 +363,9 @@ ID: BLD_026
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_027
   Area: 0.114784
@@ -295,6 +376,9 @@ ID: BLD_027
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_028
   Area: 0.232859
@@ -305,6 +389,9 @@ ID: BLD_028
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_029
   Area: 0.049940
@@ -315,6 +402,9 @@ ID: BLD_029
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_030
   Area: 0.101864
@@ -325,6 +415,9 @@ ID: BLD_030
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_031
   Area: 0.134238
@@ -335,6 +428,9 @@ ID: BLD_031
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_032
   Area: 0.076991
@@ -345,6 +441,9 @@ ID: BLD_032
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: True
+  Area outlier: False
+  Distance outlier: True
 
 ID: BLD_033
   Area: 0.444765
@@ -355,6 +454,9 @@ ID: BLD_033
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: True
+  Area outlier: False
+  Distance outlier: True
 
 ID: BLD_034
   Area: 0.379582
@@ -365,6 +467,9 @@ ID: BLD_034
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_035
   Area: 0.380404
@@ -375,6 +480,9 @@ ID: BLD_035
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_036
   Area: 0.093153
@@ -385,6 +493,9 @@ ID: BLD_036
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_037
   Area: 0.083427
@@ -395,6 +506,9 @@ ID: BLD_037
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_038
   Area: 0.144496
@@ -405,6 +519,9 @@ ID: BLD_038
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_039
   Area: 0.136754
@@ -415,6 +532,9 @@ ID: BLD_039
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_040
   Area: 0.178661
@@ -425,6 +545,9 @@ ID: BLD_040
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_041
   Area: 0.186984
@@ -435,6 +558,9 @@ ID: BLD_041
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_042
   Area: 0.125575
@@ -445,6 +571,9 @@ ID: BLD_042
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_043
   Area: 0.306317
@@ -455,6 +584,9 @@ ID: BLD_043
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_044
   Area: 0.043794
@@ -465,6 +597,9 @@ ID: BLD_044
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_045
   Area: 0.167192
@@ -475,6 +610,9 @@ ID: BLD_045
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_046
   Area: 0.147197
@@ -485,6 +623,9 @@ ID: BLD_046
   Measurement warning: True
   Overlap detected: False
   Isolated: False
+  Spatial outlier: True
+  Area outlier: False
+  Distance outlier: True
 
 ID: BLD_047
   Area: 0.355821
@@ -495,6 +636,9 @@ ID: BLD_047
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_048
   Area: 0.054150
@@ -505,6 +649,9 @@ ID: BLD_048
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_049
   Area: 0.109074
@@ -515,6 +662,9 @@ ID: BLD_049
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_050
   Area: 0.613312
@@ -525,6 +675,9 @@ ID: BLD_050
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_051
   Area: 0.537773
@@ -535,6 +688,9 @@ ID: BLD_051
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_052
   Area: 0.334094
@@ -545,6 +701,9 @@ ID: BLD_052
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_053
   Area: 0.318899
@@ -555,6 +714,9 @@ ID: BLD_053
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_054
   Area: 0.352047
@@ -565,6 +727,9 @@ ID: BLD_054
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False
 
 ID: BLD_055
   Area: 0.194388
@@ -575,3 +740,6 @@ ID: BLD_055
   Measurement warning: False
   Overlap detected: False
   Isolated: False
+  Spatial outlier: False
+  Area outlier: False
+  Distance outlier: False

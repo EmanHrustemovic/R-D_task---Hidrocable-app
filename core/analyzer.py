@@ -29,9 +29,8 @@ def analyze_boulders(
     result = gdf.copy().reset_index(drop=True)
 
     # Create unique IDs because the source ID column is empty.
-    result["boulder_id"] = [
-        f"BLD_{i:03d}" for i in range(1, len(result) + 1)
-    ]
+    result["boulder_id"] = [f"BLD_{i:03d}" for i in range(1, len(result) + 1)]
+    result["id"] = result["boulder_id"]
 
     # Check whether the source CRS uses metres.
     axis_info = result.crs.axis_info
@@ -165,6 +164,46 @@ def analyze_boulders(
         )
     else:
         result["unusual_area"] = False
+
+    # Detect unusually large or small areas using the IQR method.
+    valid_area_mask = result["geometry_valid"] & ~result["geometry_empty"]
+    area_values = result.loc[valid_area_mask, "area"].dropna()
+
+    result["spatial_outlier_area"] = False
+
+    if len(area_values) >= 4:
+        q1 = area_values.quantile(0.25)
+        q3 = area_values.quantile(0.75)
+        iqr = q3 - q1
+
+        lower_bound = q1 - 1.5 * iqr
+        upper_bound = q3 + 1.5 * iqr
+
+        result.loc[area_values.index, "spatial_outlier_area"] = (
+            (area_values < lower_bound) | (area_values > upper_bound)
+        )
+
+    # Detect unusually large nearest-neighbor distances.
+    distance_values = result["nearest_neighbor_distance"].dropna()
+
+    result["spatial_outlier_distance"] = False
+
+    if len(distance_values) >= 4:
+        q1 = distance_values.quantile(0.25)
+        q3 = distance_values.quantile(0.75)
+        iqr = q3 - q1
+
+        upper_bound = q3 + 1.5 * iqr
+
+        result.loc[distance_values.index, "spatial_outlier_distance"] = (
+            distance_values > upper_bound
+        )
+
+    # Combined flag: a feature is an outlier if either test flags it.
+    result["spatial_outlier"] = (
+        result["spatial_outlier_area"]
+        | result["spatial_outlier_distance"]
+    )
 
 
     # Check whether the transformed data falls within the CRS area of use.

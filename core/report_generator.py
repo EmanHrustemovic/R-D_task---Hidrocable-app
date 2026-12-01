@@ -21,6 +21,9 @@ def generate_report(
     overlap_count = int(gdf["overlap_detected"].sum())
     isolated_count = int(gdf["isolated"].sum())
     warning_count = int(gdf["measurement_warning"].sum())
+    spatial_outlier_count = int(gdf["spatial_outlier"].sum())
+    area_outlier_count = int(gdf["spatial_outlier_area"].sum())
+    distance_outlier_count = int(gdf["spatial_outlier_distance"].sum())
     crs_warning = bool(gdf["crs_warning"].iloc[0])
     crs_location_warning = bool(
         gdf["crs_location_warning"].iloc[0]
@@ -48,6 +51,9 @@ def generate_report(
         f"Features flagged for measurement review: {warning_count}",
         f"Features involved in detected overlaps: {overlap_count}",
         f"Isolated boulders: {isolated_count}",
+        f"Spatial outliers (combined): {spatial_outlier_count}",
+        f"Area outliers: {area_outlier_count}",
+        f"Nearest-distance outliers: {distance_outlier_count}",
         "",
         "NOTES",
         "-" * 36,
@@ -73,6 +79,9 @@ def generate_report(
             f"  Measurement warning: {row['measurement_warning']}",
             f"  Overlap detected: {row['overlap_detected']}",
             f"  Isolated: {row['isolated']}",
+            f"  Spatial outlier: {row['spatial_outlier']}",
+            f"  Area outlier: {row['spatial_outlier_area']}",
+            f"  Distance outlier: {row['spatial_outlier_distance']}",
             "",
         ])
 

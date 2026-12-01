@@ -35,7 +35,7 @@ class HidroCableApp(QMainWindow):
         self.boulders = None
         self.results = None
         self.input_path = None
-        self.neighbor_distance = 5.0
+        self.neighbor_distance = 1.0
 
         central_widget = QWidget()
         layout = QVBoxLayout(central_widget)
@@ -66,13 +66,15 @@ class HidroCableApp(QMainWindow):
 
         self.distance_input = QDoubleSpinBox()
         self.distance_input.setRange(0.01, 1000000.0)
-        self.distance_input.setValue(5.0)
+        self.distance_input.setValue(1.0)
         self.distance_input.setDecimals(2)
         self.distance_input.setSingleStep(1.0)
 
         distance_layout = QFormLayout()
-        distance_layout.addRow("Neighbor distance:", self.distance_input)
-
+        distance_layout.addRow(
+            "Neighbor distance (coordinate units):",
+            self.distance_input,
+        )
         self.status_label = QLabel("No dataset loaded.")
         self.status_label.setWordWrap(True)
         self.status_label.setStyleSheet(
@@ -86,7 +88,7 @@ class HidroCableApp(QMainWindow):
         )
 
         self.results_table = QTableWidget()
-        self.results_table.setColumnCount(7)
+        self.results_table.setColumnCount(10)
         self.results_table.setHorizontalHeaderLabels([
             "Boulder ID",
             "Area",
@@ -95,6 +97,9 @@ class HidroCableApp(QMainWindow):
             "Neighbors",
             "Geometry Valid",
             "Isolated",
+            "Spatial Outlier",
+            "Area Outlier",
+            "Distance Outlier",
         ])
         self.results_table.horizontalHeader().setSectionResizeMode(
             QHeaderView.ResizeMode.ResizeToContents
@@ -184,6 +189,11 @@ class HidroCableApp(QMainWindow):
             overlaps = int(self.results["overlap_detected"].sum())
             isolated = int(self.results["isolated"].sum())
             warnings = int(self.results["measurement_warning"].sum())
+            spatial_outliers = int(self.results["spatial_outlier"].sum())
+            area_outliers = int(self.results["spatial_outlier_area"].sum())
+            distance_outliers = int(
+                self.results["spatial_outlier_distance"].sum()
+            )
 
             valid_areas = self.results.loc[
                 self.results["geometry_valid"]
@@ -204,6 +214,9 @@ class HidroCableApp(QMainWindow):
                 f"Features flagged for measurement review: {warnings}\n"
                 f"Features involved in overlaps: {overlaps}\n"
                 f"Isolated boulders: {isolated}\n"
+                f"Spatial outliers: {spatial_outliers}\n"
+                f"Area outliers: {area_outliers}\n"
+                f"Distance outliers: {distance_outliers}\n"
                 f"Mean area of valid polygons: "
                 f"{mean_area:.4f} square coordinate units\n\n"
             )
@@ -247,6 +260,9 @@ class HidroCableApp(QMainWindow):
             ("neighbors_within_distance", "Neighbors"),
             ("geometry_valid", "Geometry Valid"),
             ("isolated", "Isolated"),
+            ("spatial_outlier", "Spatial Outlier"),
+            ("spatial_outlier_area", "Area Outlier"),
+            ("spatial_outlier_distance", "Distance Outlier"),
         ]
 
         self.results_table.setSortingEnabled(False)

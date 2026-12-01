@@ -161,6 +161,15 @@ This approach helps preserve the source geometry while allowing selected quality
 
 The application checks polygon intersections and identifies features involved in detected overlaps. The overlap criterion distinguishes positive-area intersections from simple boundary contact, subject to the implementation's numerical tolerance.
 
+### Spatial outlier detection
+
+The application identifies potential spatial outliers using two statistical checks:
+
+- **Area outliers:** Polygon areas are evaluated using the interquartile range (IQR) method. Values below Q1 − 1.5 × IQR or above Q3 + 1.5 × IQR are flagged.
+- **Nearest-distance outliers:** Nearest-neighbor distances are evaluated using the upper IQR threshold, Q3 + 1.5 × IQR. Distances above this threshold are flagged.
+
+A combined spatial outlier flag is set when either check identifies a feature. These flags indicate potential anomalies for review, not confirmed digitization errors. The method is applied when at least four eligible values are available for the relevant check.
+
 ### CRS validation
 
 The application checks whether the dataset's declared CRS uses metre units and whether its transformed geographic extent lies within the CRS's declared area of use.
@@ -198,7 +207,7 @@ The latest analysis reported:
 - 55 total features.
 - 2 invalid geometries.
 - 0 features involved in detected overlaps.
-- 0 isolated features at the configured neighbor threshold of 5.0 coordinate units.
+- 0 isolated features in the validation run using a neighbor threshold of 5.0 coordinate units. The desktop GUI currently defaults to 1.0 coordinate unit, so isolation counts may differ depending on the selected threshold.
 - A CRS location warning requiring independent verification.
 
 The project includes automated unit tests for the analysis module. The current test suite contains eight tests covering:
@@ -241,7 +250,7 @@ The application prioritizes transparent warnings and preservation of source geom
 With additional development time, the following improvements would be valuable:
 
 - Expand automated unit tests to cover additional geometry edge cases, CRS validation, overlap detection, and report generation.
-- Add explicit spatial outlier detection with documented statistical criteria.
+- Refine and validate the existing spatial outlier detection using additional datasets and documented statistical criteria.
 - Verify the source CRS with the data provider and improve CRS selection and validation workflows.
 - Add a map preview and visual highlighting of invalid geometries and overlaps.
 - Improve feedback for large datasets through progress indicators and background processing.
